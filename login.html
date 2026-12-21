@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Customer Login &amp; Portal | DKR Express Global Ltd</title>
+  <meta name="description" content="Log in or register on app.dkrservicesglobal.com to manage bookings, view US/UK/Canada locker addresses, and track DKR shipments." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://app.dkrservicesglobal.com/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://app.dkrservicesglobal.com/" />
+  <meta property="og:site_name" content="DKR Express Global Ltd" />
+  <meta property="og:image" content="https://dkrservicesglobal.com/assets/media/roro-vessel.jpg" />
+  <meta property="og:title" content="Customer Login &amp; Portal | DKR Express Global Ltd" />
+  <meta property="og:description" content="Log in or register on app.dkrservicesglobal.com to manage bookings, view US/UK/Canada locker addresses, and track DKR shipments." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Customer Login &amp; Portal | DKR Express Global Ltd" />
+  <meta name="twitter:description" content="Log in or register on app.dkrservicesglobal.com to manage bookings, view US/UK/Canada locker addresses, and track DKR shipments." />
+  <link rel="icon" href="assets/media/favicon.png" type="image/png" />
+  <link rel="stylesheet" href="assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="assets/site.css" />
+  <style>
+    body.portal-body{background:#fff;margin:0;color:var(--text);min-height:100vh}
+    .back-to-home{position:fixed;top:22px;right:22px;z-index:50}
+    .back-btn{width:46px;height:46px;border-radius:12px;background:var(--green);color:#fff;display:grid;place-items:center;box-shadow:0 12px 26px -8px rgba(240,120,0,.6);transition:background .2s,transform .2s}
+    .back-btn:hover{background:var(--teal-dk);transform:translateY(-2px)}
+    .cover-user{display:grid;grid-template-columns:minmax(340px,42%) 1fr;min-height:100vh}
+    .auth-col{background:#fff;display:flex;align-items:center;justify-content:center;padding:48px 36px;position:relative;z-index:2}
+    .auth-card{width:100%;max-width:410px}
+    .auth-logo img{height:56px;width:auto;display:block}
+    .portal-pill{display:inline-flex;align-items:center;gap:6px;margin:14px 0 18px;padding:5px 11px;border-radius:999px;background:var(--green-soft);color:var(--teal-dk);font-family:var(--f-mono);font-size:.66rem;letter-spacing:.1em}
+    .auth-card h1{font-family:var(--f-disp);font-weight:700;font-size:1.75rem;margin:0 0 6px;color:var(--blue-dk)}
+    .auth-sub{color:var(--muted);font-size:.94rem;margin:0 0 24px}
+    .p-fld{margin-bottom:16px}
+    .p-fld label{display:block;font-size:.82rem;font-weight:600;color:var(--blue);margin-bottom:6px}
+    .p-fld label b{color:var(--teal-dk)}
+    .inp-wrap{position:relative}
+    .inp-wrap svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:var(--muted);pointer-events:none}
+    .p-inp{width:100%;height:46px;padding:0 14px 0 42px;border:1px solid #d9d4cd;border-radius:10px;font-family:inherit;font-size:.94rem;color:var(--blue-dk);background:#fff;transition:border-color .2s,box-shadow .2s}
+    .p-inp:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(240,120,0,.15)}
+    .p-row{display:flex;justify-content:space-between;align-items:center;font-size:.84rem;margin:4px 0 20px;gap:10px}
+    .p-check{display:inline-flex;align-items:center;gap:7px;cursor:pointer;color:var(--text)}
+    .p-check input{accent-color:var(--green)}
+    .p-link{background:none;border:0;padding:0;color:var(--blue-dk);font-weight:700;cursor:pointer;font-size:.84rem;text-decoration:none}
+    .p-link:hover{color:var(--green)}
+    .btn-grad{width:100%;height:48px;border:0;border-radius:10px;background:linear-gradient(90deg,var(--green) 0%,var(--teal-dk) 100%);color:#fff;font-family:var(--f-disp);font-weight:700;font-size:.94rem;letter-spacing:.08em;cursor:pointer;transition:transform .2s,box-shadow .2s}
+    .btn-grad:hover{transform:translateY(-1px);box-shadow:0 14px 28px -10px rgba(200,66,8,.65)}
+    .btn-light{width:100%;height:44px;border:1px solid var(--line);border-radius:10px;background:var(--cloud);color:var(--blue-dk);font-weight:600;font-size:.9rem;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;transition:border-color .2s,background .2s}
+    .btn-light:hover{border-color:var(--green);background:var(--green-soft)}
+    .p-alert{margin:14px 0;padding:11px 14px;border-radius:10px;font-size:.84rem;display:none}
+    .p-alert.show{display:block}
+    .p-alert.err{background:#fdecea;color:#9b1c1c;border:1px solid #f5c2c0}
+    .p-alert.ok{background:var(--green-soft);color:var(--teal-dk);border:1px solid rgba(240,120,0,.35)}
+    .p-hr{border:0;border-top:1px solid var(--line);margin:24px 0 18px}
+    .hero-panel{position:relative;overflow:hidden;min-height:100vh;background:#090706;display:flex;align-items:flex-end;padding:60px}
+    .hero-panel img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.52}
+    .hero-panel::after{content:"";position:absolute;inset:0;background:linear-gradient(155deg,rgba(9,7,6,.35) 0%,rgba(9,7,6,.88) 85%)}
+    .hero-copy{position:relative;z-index:2;max-width:560px;color:#fff}
+    .hero-copy span.k{display:inline-block;padding:6px 12px;border-radius:999px;background:rgba(240,120,0,.22);border:1px solid rgba(246,169,0,.45);color:var(--green-2);font-family:var(--f-mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:16px}
+    .hero-copy h2{font-family:var(--f-disp);font-size:clamp(2rem,3.4vw,3rem);line-height:1.08;color:#fff;margin:0 0 14px}
+    .hero-copy p{color:rgba(255,255,255,.78);font-size:1rem;line-height:1.6}
+    .demo-hint{margin-top:14px;padding:10px 12px;border-radius:10px;background:var(--cloud);border:1px dashed rgba(240,120,0,.45);font-size:.8rem;color:var(--muted)}
+    /* Logged-in shipper dashboard */
+    .dash{max-width:1180px;margin:0 auto;padding:34px 24px 70px}
+    .dash-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+    .dash-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:26px 0}
+    .d-card{background:var(--cloud);border:1px solid var(--line);border-radius:16px;padding:20px}
+    .d-card h3{font-size:1rem;margin:0 0 6px;color:var(--blue-dk)}
+    .d-card small{font-family:var(--f-mono);font-size:.66rem;text-transform:uppercase;color:var(--teal-dk);letter-spacing:.12em}
+    .d-split{display:grid;grid-template-columns:1.2fr .9fr;gap:24px;margin-top:24px}
+    .d-box{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px}
+    .d-ship{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+    .d-ship:last-child{border-bottom:0}
+    .badge{display:inline-block;padding:4px 10px;border-radius:999px;background:var(--green-soft);color:var(--teal-dk);font-family:var(--f-mono);font-size:.66rem;font-weight:600}
+    @media (max-width:960px){.cover-user{grid-template-columns:1fr}.hero-panel{display:none}.dash-grid,.d-split{grid-template-columns:1fr}}
+  </style>
+</head>
+<body class="portal-body">
+  <div class="back-to-home">
+    <a href="index.html" class="back-btn" aria-label="Return to homepage" title="Return to DKR Home"><i data-lucide="arrow-left"></i></a>
+  </div>
+
+  <!-- AUTH VIEW -->
+  <section class="cover-user" id="authShell">
+    <div class="auth-col">
+      <div class="auth-card">
+        <a href="index.html" class="auth-logo"><img src="assets/media/dkr-logo.png" alt="DKR Express Global Ltd" /></a>
+        <span class="portal-pill"><i data-lucide="shield-check" style="width:13px;height:13px"></i> app.dkrservicesglobal.com</span>
+
+        <!-- SIGN IN VIEW -->
+        <div id="viewLogin">
+          <h1>Welcome to DKR Express</h1>
+          <p class="auth-sub">Log in to your customer portal to manage air/sea shipments and lockers.</p>
+          <form id="loginForm" novalidate>
+            <div class="p-fld">
+              <label for="logUser">Username or Email <b>*</b></label>
+              <div class="inp-wrap"><i data-lucide="user"></i><input class="p-inp" id="logUser" type="text" required placeholder="Username or email" autocomplete="username" /></div>
+            </div>
+            <div class="p-fld">
+              <label for="logPass">Password <b>*</b></label>
+              <div class="inp-wrap"><i data-lucide="key-round"></i><input class="p-inp" id="logPass" type="password" required placeholder="Password" autocomplete="current-password" /></div>
+            </div>
+            <div class="p-row">
+              <label class="p-check"><input type="checkbox" id="logRemember" checked /> Remember me</label>
+              <button type="button" class="p-link" id="goForgot">Forgot your password?</button>
+            </div>
+            <button type="submit" class="btn-grad">ENTER</button>
+          </form>
+          <div class="p-alert" id="loginAlert"></div>
+          <div class="demo-hint"><b>Quick Demo Access:</b> user <code>demo</code> (or <code>demo@dkrservicesglobal.com</code>) · pass <code>dkr2023</code>, or click <b>Sign up</b> below to create your own account.</div>
+          <p style="text-align:center;margin:18px 0 0;font-size:.9rem;color:var(--muted)">Don't have an account? <button type="button" class="p-link" id="goSignup">Sign up</button></p>
+        </div>
+
+        <!-- SIGN UP / REGISTER VIEW -->
+        <div id="viewSignup" hidden>
+          <h1>Create Shipper Account</h1>
+          <p class="auth-sub">Register to get your instant DKR US, UK &amp; Canada locker ID and live tracking access.</p>
+          <form id="signupFormPortal" novalidate>
+            <div class="p-fld"><label for="regName">Full Name <b>*</b></label><div class="inp-wrap"><i data-lucide="user"></i><input class="p-inp" id="regName" required placeholder="e.g. Amaka Okafor" /></div></div>
+            <div class="p-fld"><label for="regEmail">Email Address <b>*</b></label><div class="inp-wrap"><i data-lucide="mail"></i><input class="p-inp" id="regEmail" type="email" required placeholder="you@example.com" /></div></div>
+            <div class="p-fld"><label for="regPhone">WhatsApp / Phone <b>*</b></label><div class="inp-wrap"><i data-lucide="phone"></i><input class="p-inp" id="regPhone" type="tel" required placeholder="+234 800 000 0000" /></div></div>
+            <div class="p-fld"><label for="regPass">Create Password <b>*</b></label><div class="inp-wrap"><i data-lucide="key-round"></i><input class="p-inp" id="regPass" type="password" required placeholder="Minimum 4 characters" /></div></div>
+            <button type="submit" class="btn-grad">CREATE ACCOUNT</button>
+          </form>
+          <div class="p-alert" id="regAlert"></div>
+          <p style="text-align:center;margin:18px 0 0;font-size:.9rem;color:var(--muted)">Already registered? <button type="button" class="p-link" id="goLoginFromReg">Log in</button></p>
+        </div>
+
+        <!-- FORGOT PASSWORD VIEW -->
+        <div id="viewForgot" hidden>
+          <h1>Reset Password</h1>
+          <p class="auth-sub">Enter your registered account email to receive reset guidance from our desk.</p>
+          <form id="forgotForm" novalidate>
+            <div class="p-fld"><label for="fpEmail">Email Address <b>*</b></label><div class="inp-wrap"><i data-lucide="mail"></i><input class="p-inp" id="fpEmail" type="email" required placeholder="you@example.com" /></div></div>
+            <button type="submit" class="btn-grad">REQUEST RESET</button>
+          </form>
+          <div class="p-alert" id="fpAlert"></div>
+          <p style="text-align:center;margin:18px 0 0;font-size:.9rem;color:var(--muted)"><button type="button" class="p-link" id="goLoginFromFp">← Back to Login</button></p>
+        </div>
+
+        <hr class="p-hr" />
+        <p style="font-size:.82rem;font-weight:700;color:var(--blue-dk);margin:0 0 10px">Track your shipment</p>
+        <a href="tracking.html" class="btn-light"><i data-lucide="package-search" style="width:17px;height:17px;color:var(--green)"></i> Tracking (app.dkrservices.com/tracking.php)</a>
+      </div>
+    </div>
+
+    <div class="hero-panel">
+      <img class="bg" src="assets/media/roro-vessel.jpg" alt="DKR Express Global Shipping Network" />
+      <div class="hero-copy">
+        <span class="k">DKR! On Time, Every Time...</span>
+        <h2>Buy anywhere in the world &amp; receive at your doorstep.</h2>
+        <p>Ship air cargo, barrels, vehicles, and urgent express parcels seamlessly across Nigeria, Houston (USA), London (UK), Pickering (Canada), and global ports.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- AUTHENTICATED SHIPPER PORTAL DASHBOARD -->
+  <section class="dash" id="dashShell" hidden>
+    <div class="dash-top">
+      <div style="display:flex;align-items:center;gap:16px">
+        <a href="index.html"><img src="assets/media/dkr-logo.png" alt="DKR Express Global Ltd" style="height:50px;width:auto" /></a>
+        <div>
+          <span class="tag" id="dashSuite">LOCKER ID: DKR-0000</span>
+          <h2 style="margin:6px 0 0;font-size:1.5rem">Welcome back, <b id="dashName">Shipper</b></h2>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a href="tracking.html" class="btn btn-out">Track Shipment</a>
+        <a href="book-now.html" class="btn btn-out">Book Pickup</a>
+        <button type="button" class="btn btn-g" id="btnLogout">Sign Out <i data-lucide="log-out"></i></button>
+      </div>
+    </div>
+
+    <div class="dash-grid">
+      <div class="d-card"><small>USA Receiving Locker</small><h3>Houston, Texas</h3><p style="font-size:.86rem;color:var(--muted)">13111 Westheimer Rd, Suite 104, Houston TX 77077 · +1 (832) 874-1243</p></div>
+      <div class="d-card"><small>UK Receiving Locker</small><h3>London, E13</h3><p style="font-size:.86rem;color:var(--muted)">313 Barking Road, London E13 8EE · +44 7780 287 884</p></div>
+      <div class="d-card"><small>Canada Receiving Locker</small><h3>Pickering, Ontario</h3><p style="font-size:.86rem;color:var(--muted)">Unit 212, 1885 Clements Road, Pickering ON L1W 3V4 · +1 (368) 996 8583</p></div>
+    </div>
+
+    <div class="d-split">
+      <div class="d-box">
+        <span class="tag">Active Waybills</span>
+        <h3 style="margin:10px 0 14px">Tracked &amp; Recent Shipments</h3>
+        <div id="dashShipList"></div>
+      </div>
+      <div class="d-box">
+        <span class="tag">Quick Create Waybill</span>
+        <h3 style="margin:10px 0 14px">Add a Shipment to Your Portal</h3>
+        <form id="quickWaybillForm" novalidate>
+          <div class="p-fld"><label for="qwCorr">Corridor <b>*</b></label><input class="p-inp" id="qwCorr" style="padding-left:14px" required placeholder="e.g. Lagos → London UK" /></div>
+          <div class="p-fld"><label for="qwSvc">Service <b>*</b></label><input class="p-inp" id="qwSvc" style="padding-left:14px" required placeholder="e.g. Express Air (3–7 Days)" /></div>
+          <div class="p-fld"><label for="qwWt">Weight / Cargo <b>*</b></label><input class="p-inp" id="qwWt" style="padding-left:14px" required placeholder="e.g. 12 kg" /></div>
+          <button type="submit" class="btn-grad">CREATE LIVE WAYBILL</button>
+          <div class="p-alert" id="qwAlert"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <script src="assets/vendor/lucide.min.js"></script>
+  <script src="assets/portal.js"></script>
+  <script>
+    (function () {
+      if (window.lucide) lucide.createIcons();
+      const P = window.DKR_PORTAL;
+      const vLogin = document.getElementById("viewLogin");
+      const vSignup = document.getElementById("viewSignup");
+      const vForgot = document.getElementById("viewForgot");
+      const authShell = document.getElementById("authShell");
+      const dashShell = document.getElementById("dashShell");
+
+      function showView(v) {
+        [vLogin, vSignup, vForgot].forEach((x) => (x.hidden = x !== v));
+      }
+      function alertBox(id, msg, ok) {
+        const el = document.getElementById(id);
+        el.textContent = msg;
+        el.className = "p-alert show " + (ok ? "ok" : "err");
+      }
+
+      document.getElementById("goSignup").onclick = () => showView(vSignup);
+      document.getElementById("goForgot").onclick = () => showView(vForgot);
+      document.getElementById("goLoginFromReg").onclick = () => showView(vLogin);
+      document.getElementById("goLoginFromFp").onclick = () => showView(vLogin);
+
+      function renderDash() {
+        const user = P.getSession();
+        if (!user) {
+          authShell.hidden = false;
+          dashShell.hidden = true;
+          return;
+        }
+        authShell.hidden = true;
+        dashShell.hidden = false;
+        document.getElementById("dashName").textContent = user.name || user.username;
+        document.getElementById("dashSuite").textContent = "LOCKER ID: " + (user.suite || "DKR-2023");
+        const list = Object.values(P.loadShipments()).reverse().slice(0, 6);
+        document.getElementById("dashShipList").innerHTML = list.map((s) => `
+          <div class="d-ship">
+            <div>
+              <b>${s.id}</b> · <span style="color:var(--muted);font-size:.88rem">${s.corridor}</span>
+              <div style="font-size:.8rem;color:var(--muted)">${s.service} (${s.weight})</div>
+            </div>
+            <div style="text-align:right">
+              <span class="badge">${s.status}</span>
+              <div><a href="tracking.html?order_track=${encodeURIComponent(s.id)}" style="font-size:.8rem;font-weight:700;color:var(--teal-dk)">View Track →</a></div>
+            </div>
+          </div>`).join("");
+        if (window.lucide) lucide.createIcons();
+      }
+
+      document.getElementById("loginForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const u = document.getElementById("logUser").value;
+        const p = document.getElementById("logPass").value;
+        const rem = document.getElementById("logRemember").checked;
+        const res = P.loginAccount(u, p, rem);
+        if (!res.ok) { alertBox("loginAlert", res.msg, false); return; }
+        alertBox("loginAlert", "Signed in! Loading your dashboard…", true);
+        setTimeout(renderDash, 250);
+      });
+
+      document.getElementById("signupFormPortal").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("regName").value.trim();
+        const email = document.getElementById("regEmail").value.trim();
+        const phone = document.getElementById("regPhone").value.trim();
+        const password = document.getElementById("regPass").value;
+        if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !phone || password.length < 4) {
+          alertBox("regAlert", "Please complete all fields (password min. 4 characters).", false);
+          return;
+        }
+        const res = P.registerAccount({ name, email, phone, password });
+        if (!res.ok) { alertBox("regAlert", res.msg, false); return; }
+        alertBox("regAlert", "Account created! Opening your locker dashboard…", true);
+        setTimeout(renderDash, 250);
+      });
+
+      document.getElementById("forgotForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const em = document.getElementById("fpEmail").value.trim();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) {
+          alertBox("fpAlert", "Please enter a valid registered email.", false);
+          return;
+        }
+        alertBox("fpAlert", `Reset guidance queued for ${em}. Need urgent help? Message WhatsApp +234 802 992 5645.`, true);
+      });
+
+      document.getElementById("quickWaybillForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const corridor = document.getElementById("qwCorr").value.trim();
+        const service = document.getElementById("qwSvc").value.trim();
+        const weight = document.getElementById("qwWt").value.trim();
+        if (!corridor || !service || !weight) {
+          alertBox("qwAlert", "Enter corridor, service, and weight.", false);
+          return;
+        }
+        const id = "DKR-PT-" + Math.floor(10000 + Math.random() * 89999);
+        P.saveShipment({
+          id,
+          type: "shipment",
+          corridor,
+          origin: corridor.split("→")[0].trim() || "Origin Hub",
+          destination: (corridor.split("→")[1] || "Destination").trim(),
+          service,
+          weight,
+          status: "Registered in Client Portal",
+          eta: "Scheduled next uplift",
+          progress: 25,
+          events: [{ title: "Waybill generated inside DKR Portal", loc: "app.dkrservicesglobal.com", time: new Date().toLocaleString(), done: true }]
+        });
+        alertBox("qwAlert", `Waybill ${id} created! Redirecting or visible in Active Waybills.`, true);
+        e.target.reset();
+        renderDash();
+      });
+
+      document.getElementById("btnLogout").onclick = () => {
+        P.logoutAccount();
+        renderDash();
+      };
+
+      renderDash();
+    })();
+  </script>
+</body>
+</html>

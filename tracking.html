@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Track &amp; Trace Shipments | DKR Express Global Ltd</title>
+  <meta name="description" content="Track DKR Express Global Ltd air cargo, locker packages, RORO vehicles, and ocean containers in real time at app.dkrservices.com/tracking.php." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://app.dkrservices.com/tracking.php" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://app.dkrservices.com/tracking.php" />
+  <meta property="og:site_name" content="DKR Express Global Ltd" />
+  <meta property="og:image" content="https://dkrservicesglobal.com/assets/media/roro-vessel.jpg" />
+  <meta property="og:title" content="Track &amp; Trace Shipments | DKR Express Global Ltd" />
+  <meta property="og:description" content="Track DKR Express Global Ltd air cargo, locker packages, RORO vehicles, and ocean containers in real time at app.dkrservices.com/tracking.php." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Track &amp; Trace Shipments | DKR Express Global Ltd" />
+  <meta name="twitter:description" content="Track DKR Express Global Ltd air cargo, locker packages, RORO vehicles, and ocean containers in real time at app.dkrservices.com/tracking.php." />
+  <link rel="icon" href="assets/media/favicon.png" type="image/png" />
+  <link rel="stylesheet" href="assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="assets/site.css" />
+  <style>
+    body.trk-body{margin:0;background:var(--cloud);color:var(--text)}
+    .trk-nav{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+    .trk-nav .in{max-width:1240px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+    .trk-nav img{height:48px;width:auto}
+    .trk-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+    .trk-hero{position:relative;min-height:540px;display:flex;align-items:center;padding:64px 24px;background:#090706;overflow:hidden}
+    .trk-hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.38}
+    .trk-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(125deg,rgba(9,7,6,.86) 0%,rgba(37,33,30,.72) 100%)}
+    .trk-grid{position:relative;z-index:2;max-width:1240px;width:100%;margin:0 auto;display:grid;grid-template-columns:1.15fr .9fr;gap:42px;align-items:center}
+    .trk-copy h1{font-family:var(--f-disp);font-size:clamp(2.2rem,4.5vw,3.8rem);line-height:1.04;color:#fff;margin:12px 0 14px}
+    .trk-copy p{color:rgba(255,255,255,.78);font-size:1.05rem;max-width:48ch}
+    .trk-card{background:#fff;border-radius:20px;padding:28px;box-shadow:0 30px 60px -24px rgba(0,0,0,.6)}
+    .radio-row{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:16px}
+    .radio-row label{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:.92rem;cursor:pointer;color:var(--blue-dk)}
+    .radio-row input{accent-color:var(--green);width:17px;height:17px}
+    .trk-ta-wrap{position:relative;margin-bottom:14px}
+    .trk-ta-wrap svg{position:absolute;left:14px;top:15px;width:18px;height:18px;color:var(--green);pointer-events:none}
+    .trk-ta{width:100%;min-height:112px;padding:13px 14px 13px 44px;border:1px solid #d9d4cd;border-radius:12px;font-family:inherit;font-size:.98rem;color:var(--blue-dk);resize:vertical}
+    .trk-ta:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(240,120,0,.15)}
+    .trk-btn{width:100%;height:50px;border:0;border-radius:12px;background:linear-gradient(90deg,var(--green),var(--teal-dk));color:#fff;font-family:var(--f-disp);font-weight:700;font-size:1rem;display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
+    .trk-btn:hover{filter:brightness(1.06)}
+    .samples{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px;align-items:center}
+    .samples span{font-size:.76rem;color:var(--muted)}
+    .chip-btn{border:1px solid rgba(240,120,0,.35);background:var(--green-soft);color:var(--teal-dk);padding:4px 10px;border-radius:999px;font-family:var(--f-mono);font-size:.72rem;cursor:pointer}
+    .chip-btn:hover{background:var(--green);color:#fff}
+    .trk-res-wrap{max-width:1040px;margin:40px auto 70px;padding:0 24px}
+    .res-box{background:#fff;border:1px solid var(--line);border-radius:22px;padding:30px;box-shadow:0 22px 48px -32px rgba(9,7,6,.45)}
+    .prog{height:10px;background:var(--cloud-2);border-radius:999px;overflow:hidden;margin:18px 0 26px}
+    .prog i{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--green-2));border-radius:999px}
+    .meta-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:24px}
+    .meta-4 div{background:var(--cloud);padding:12px 14px;border-radius:12px;border:1px solid var(--line)}
+    .meta-4 small{display:block;font-family:var(--f-mono);font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+    .meta-4 b{display:block;font-size:.94rem;color:var(--blue-dk);margin-top:4px}
+    .tl{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+    .tl li{display:grid;grid-template-columns:22px 1fr auto;gap:12px;align-items:start;padding:12px 14px;border-radius:12px;background:var(--cloud)}
+    .tl li .dot{width:14px;height:14px;border-radius:50%;margin-top:4px;background:var(--cloud-2);border:2px solid var(--muted)}
+    .tl li.done .dot{background:var(--green);border-color:var(--teal-dk)}
+    .not-found{text-align:center;padding:42px 24px}
+    @media (max-width:900px){.trk-grid,.meta-4{grid-template-columns:1fr}.tl li{grid-template-columns:22px 1fr}}
+  </style>
+</head>
+<body class="trk-body">
+  <header class="trk-nav">
+    <div class="in">
+      <a href="index.html"><img src="assets/media/dkr-logo.png" alt="DKR Express Global Ltd" /></a>
+      <div class="trk-actions">
+        <a href="index.html" class="btn btn-out" style="padding:10px 16px"><i data-lucide="home" style="width:16px;height:16px"></i> Home</a>
+        <a href="book-now.html" class="btn btn-out" style="padding:10px 16px">Book Now</a>
+        <a href="login.html" class="btn btn-g" style="padding:10px 16px">Customer Portal</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="trk-hero">
+      <img class="bg" src="assets/media/port-aerial.jpg" alt="Global Shipping Tracking Network" />
+      <div class="trk-grid">
+        <div class="trk-copy">
+          <span class="tag" style="background:rgba(240,120,0,.22);color:var(--green-2);border-color:rgba(246,169,0,.4)">app.dkrservices.com/tracking.php</span>
+          <h1>Track and Trace status of your shipments</h1>
+          <p>Real-time visibility for Thursday air consolidations, 3–7 day express parcels, locker packages, RORO vehicles, and sea containers.</p>
+        </div>
+
+        <div class="trk-card">
+          <form id="trkForm" novalidate>
+            <div class="radio-row">
+              <label><input type="radio" name="trackingType" value="shipment" checked /> Shipments</label>
+              <label><input type="radio" name="trackingType" value="locker" /> Locker packages</label>
+            </div>
+            <div class="trk-ta-wrap">
+              <i data-lucide="package-search"></i>
+              <textarea class="trk-ta" id="order_track" name="order_track" required placeholder="Enter your Shipping / Tracking / Waybill number e.g. DKR-US-10042"></textarea>
+            </div>
+            <button type="submit" class="trk-btn"><i data-lucide="radar" style="width:18px;height:18px"></i> Search now!</button>
+          </form>
+          <div class="samples">
+            <span>Try live examples:</span>
+            <button type="button" class="chip-btn" data-try="DKR-US-10042">DKR-US-10042</button>
+            <button type="button" class="chip-btn" data-try="DKR-UK-20418">DKR-UK-20418</button>
+            <button type="button" class="chip-btn" data-try="DKR-CA-30811">DKR-CA-30811</button>
+            <button type="button" class="chip-btn" data-try="DKR-90215">DKR-90215</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="trk-res-wrap" id="trkOutWrap" hidden>
+      <div class="res-box" id="trkOut"></div>
+    </section>
+  </main>
+
+  <script src="assets/vendor/lucide.min.js"></script>
+  <script src="assets/portal.js"></script>
+  <script>
+    (function () {
+      if (window.lucide) lucide.createIcons();
+      const P = window.DKR_PORTAL;
+      const ta = document.getElementById("order_track");
+      const wrap = document.getElementById("trkOutWrap");
+      const out = document.getElementById("trkOut");
+      const esc = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+      function runLookup(raw) {
+        const q = String(raw || "").trim();
+        if (!q) return;
+        const rec = P.findShipment(q);
+        wrap.hidden = false;
+        if (!rec) {
+          out.innerHTML = `
+            <div class="not-found">
+              <span class="tag">OH! NO</span>
+              <h2 style="margin:12px 0 8px">Tracking Number Not Found: <span style="color:var(--teal-dk)">${esc(q.toUpperCase())}</span></h2>
+              <p style="color:var(--muted);max-width:46ch;margin:0 auto 22px">Verify your waybill, VIN, or booking reference — or message our 24/7 dispatch team on WhatsApp with your receipt.</p>
+              <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+                <button type="button" class="btn btn-g" id="trkRetry">Try Again</button>
+                <a href="https://wa.me/2348029925645?text=${encodeURIComponent("Hello DKR Dispatch, please help check tracking number: " + q)}" target="_blank" rel="noopener" class="btn btn-out">Check on WhatsApp</a>
+                <a href="index.html" class="btn btn-out">Return To Start</a>
+              </div>
+            </div>`;
+          document.getElementById("trkRetry").onclick = () => { ta.focus(); ta.select(); };
+        } else {
+          out.innerHTML = `
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px">
+              <div>
+                <span class="tag">${esc(rec.service)}</span>
+                <h2 style="margin:10px 0 4px">Waybill: <b style="color:var(--green)">${esc(rec.id)}</b></h2>
+                <p style="color:var(--muted);margin:0">${esc(rec.corridor)}</p>
+              </div>
+              <div style="text-align:right">
+                <span style="display:inline-block;padding:6px 14px;border-radius:999px;background:var(--green-soft);color:var(--teal-dk);font-weight:700">${esc(rec.status)}</span>
+              </div>
+            </div>
+            <div class="prog"><i style="width:${Number(rec.progress) || 40}%"></i></div>
+            <div class="meta-4">
+              <div><small>Origin Hub</small><b>${esc(rec.origin)}</b></div>
+              <div><small>Destination</small><b>${esc(rec.destination)}</b></div>
+              <div><small>Weight / Cargo</small><b>${esc(rec.weight)}</b></div>
+              <div><small>Est. Arrival / SLA</small><b>${esc(rec.eta)}</b></div>
+            </div>
+            <h3 style="margin:0 0 12px;font-size:1.05rem">Shipment Checkpoint History</h3>
+            <ul class="tl">
+              ${(rec.events || []).map((ev) => `
+                <li class="${ev.done ? "done" : ""}">
+                  <span class="dot"></span>
+                  <div><b>${esc(ev.title)}</b><div style="font-size:.86rem;color:var(--muted)">${esc(ev.loc)}</div></div>
+                  <small style="font-family:var(--f-mono);font-size:.74rem;color:var(--muted)">${esc(ev.time)}</small>
+                </li>`).join("")}
+            </ul>
+            <div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap">
+              <a href="https://wa.me/2348029925645?text=${encodeURIComponent("Hello DKR Support, inquiry regarding Waybill " + rec.id)}" target="_blank" rel="noopener" class="btn btn-g">Message Dispatch on WhatsApp</a>
+              <a href="book-now.html" class="btn btn-out">Book Another Shipment</a>
+            </div>`;
+        }
+        if (window.lucide) lucide.createIcons();
+        wrap.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+
+      document.getElementById("trkForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const val = ta.value.trim();
+        if (!val) { ta.focus(); return; }
+        const u = new URL(location.href);
+        u.searchParams.set("order_track", val);
+        history.replaceState(null, "", u.toString());
+        runLookup(val);
+      });
+
+      document.querySelectorAll("[data-try]").forEach((b) => {
+        b.addEventListener("click", () => {
+          ta.value = b.dataset.try;
+          runLookup(b.dataset.try);
+        });
+      });
+
+      const params = new URLSearchParams(location.search);
+      const qInit = params.get("order_track") || params.get("track");
+      if (qInit) {
+        ta.value = qInit;
+        runLookup(qInit);
+      }
+    })();
+  </script>
+</body>
+</html>

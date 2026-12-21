@@ -1,0 +1,8 @@
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=${HOME}/public_html/
+    - /bin/mkdir -p "${DEPLOYPATH}"
+    - /bin/cp -R assets "${DEPLOYPATH}"
+    - /bin/cp -f *.html "${DEPLOYPATH}"
+    - /bin/cp -f .htaccess robots.txt sitemap.xml llms.txt "${DEPLOYPATH}"
