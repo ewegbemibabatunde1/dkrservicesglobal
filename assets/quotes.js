@@ -211,9 +211,9 @@
 
   /* Tab 5: Tracking -> Redirects seamlessly to tracking.html (app.dkrservices.com/tracking.php) */
   const trackModes = {
-    booking: { label: "Waybill / Booking #", placeholder: "e.g. DKR-US-10042 or DKR-UK-20418", min: 3, empty: "Enter your DKR waybill or booking number." },
-    vin: { label: "VIN", placeholder: "e.g. 1HGCM82633A004352", min: 6, empty: "Enter the vehicle VIN." },
-    vessel: { label: "Reference / Flight / Vessel", placeholder: "e.g. DKR-90215 or GRANDE LAGOS", min: 2, empty: "Enter tracking reference or vessel name." }
+    booking: { label: "Tracking / Booking #", placeholder: "Enter Tracking or Waybill #", min: 3, empty: "Enter your tracking or booking number." },
+    vin: { label: "VIN", placeholder: "Enter vehicle VIN", min: 6, empty: "Enter the vehicle VIN." },
+    vessel: { label: "Reference / Vessel", placeholder: "Enter tracking reference or vessel", min: 2, empty: "Enter tracking reference or vessel name." }
   };
 
   function applyTrackMode() {
@@ -244,7 +244,7 @@
     if (f5m) {
       f5m.addEventListener("change", () => {
         applyTrackMode();
-        note(track, "Tracks live on app.dkrservicesglobal.com (Customer Portal Tracking).");
+        note(track, "Track your shipment or package live — enter your Tracking # or VIN.");
       });
     }
   }
