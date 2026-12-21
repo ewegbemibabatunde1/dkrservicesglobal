@@ -1,5 +1,6 @@
 app-dkr/
 codecanyon-VjlNsALk-courier-deprixa-pro-integrated-web-system-v32/
+*.zip
 .git/
 .cpanel.yml
 .htaccess
