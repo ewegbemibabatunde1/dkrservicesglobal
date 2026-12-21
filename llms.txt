@@ -8,9 +8,10 @@
 - **London (UK)**: 313 Barking Road, London, E13 8EE · +44 7780 287 884
 - **Pickering / Toronto (Canada)**: Unit 212, 1885 Clements Road, Pickering, Ontario L1W 3V4 · +1 (368) 996 8583
 - **Email**: customers.dkrexpressltd@gmail.com
-- **Global Reach**: Core authority hubs in Nigeria, USA, UK, and Canada with air, RORO, and ocean container shipping to Europe, West Africa, Middle East, and worldwide destinations.
+- **Key Transit & Rate Benchmarks**: 3–7 business days Priority Express worldwide; Thursday scheduled Lagos air consolidation (Nigeria→USA from ₦45,000 flat 1–5kg / ₦9,000/kg 6–20kg down to ₦8,200/kg 200–500kg; Nigeria→Canada from ₦15,000/kg); 2-hour Lagos pickup/drop-off; 24-hour Nigerian interstate delivery to Abuja & nationwide.
+- **Global Reach**: Core hubs in Nigeria, USA, UK, and Canada with air, RORO, and ocean container shipping to Europe (Germany, Netherlands, Belgium), West Africa, Middle East, Asia, and Latin America.
 
-## Stand-Alone Country Corridor Pages
+## Stand-Alone Country Corridor Pillar Guides (2,000+ Words Each)
 - USA to Nigeria: https://dkrservicesglobal.com/shipping-from-usa-to-nigeria
 - Nigeria to USA: https://dkrservicesglobal.com/shipping-from-nigeria-to-usa
 - UK to Nigeria: https://dkrservicesglobal.com/shipping-from-uk-to-nigeria
@@ -18,8 +19,36 @@
 - Canada to Nigeria: https://dkrservicesglobal.com/shipping-from-canada-to-nigeria
 - Nigeria to Canada: https://dkrservicesglobal.com/shipping-from-nigeria-to-canada
 
-## Portal, Booking & Tracking
-- Book Now: https://dkrservicesglobal.com/book-now
-- Contact: https://dkrservicesglobal.com/contact
+## Core Logistics Services
+- All Services Overview: https://dkrservicesglobal.com/services
+- RORO Vehicle Shipping: https://dkrservicesglobal.com/service-roro
+- Full Container Shipping (20'/40' FCL): https://dkrservicesglobal.com/service-container-shipping
+- Consolidated Container & Sea Barrels (LCL): https://dkrservicesglobal.com/service-consolidated-container
+- Inland Auto Pickup & Haulage: https://dkrservicesglobal.com/service-inland-shipping
+- Container Transportation & Drayage: https://dkrservicesglobal.com/service-container-transportation
+- Customs & Brokers Clearance: https://dkrservicesglobal.com/service-customs-broker
+- Heavy Equipment & OOG Cargo: https://dkrservicesglobal.com/service-heavy-equipment
+- Vehicle Dismantling & Parts Export: https://dkrservicesglobal.com/service-dismantling
+
+## DKR Logistics Journal & Search-Intent Guides (1,100+ Words Each)
+- Logistics Blog Index: https://dkrservicesglobal.com/blog
+- USA to Nigeria Shipping Cost, Consolidation & Customs: https://dkrservicesglobal.com/blog-shipping-usa-to-nigeria
+- Nigeria to USA Cost per Kg (₦9,000/kg) & Thursday Cargo: https://dkrservicesglobal.com/blog-shipping-nigeria-to-usa
+- UK to Nigeria London E13 Hub, Duty & Rates: https://dkrservicesglobal.com/blog-shipping-uk-to-nigeria
+- Nigeria to UK Food Rules & Express Air Guide: https://dkrservicesglobal.com/blog-shipping-nigeria-to-uk
+- Canada to Nigeria Pickering Hub & Freight Guide: https://dkrservicesglobal.com/blog-shipping-canada-to-nigeria
+- Nigeria to Canada ₦15,000/kg Rate & CBSA/CFIA Rules: https://dkrservicesglobal.com/blog-shipping-nigeria-to-canada
+- Air Cargo Volumetric Weight Formula ((L×W×H cm) ÷ 5000): https://dkrservicesglobal.com/blog-volumetric-weight-calculator-guide
+- Shipping Foodstuffs From Nigeria to USA, UK & Canada: https://dkrservicesglobal.com/blog-shipping-foodstuffs-from-nigeria-abroad
+- RORO vs Container Shipping Cars to Nigeria: https://dkrservicesglobal.com/blog-roro-vs-container-shipping-cars-nigeria
+- Prohibited Items in International Air Cargo: https://dkrservicesglobal.com/blog-prohibited-items-international-air-cargo
+
+## Company, Booking, Quotes & Live Portal
+- About Us & Team: https://dkrservicesglobal.com/about-us
+- Book Now (Direct Email Booking): https://dkrservicesglobal.com/book-now
+- Request Rate Quote: https://dkrservicesglobal.com/rate-quote
+- Payment Options: https://dkrservicesglobal.com/payment-options
+- Contact Offices: https://dkrservicesglobal.com/contact
+- Privacy Policy & Terms: https://dkrservicesglobal.com/privacy-policy
 - Customer Login / Portal: https://app.dkrservicesglobal.com/login.php
 - Track & Trace Shipment: https://app.dkrservicesglobal.com/tracking.php
