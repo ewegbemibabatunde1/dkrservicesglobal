@@ -23,7 +23,7 @@ const MEGA=[['Air & Sea Express','3–7 & 12–15 day global cargo','plane','a-f
 function paintMenu(items){const grid=document.getElementById('megaGrid');if(!grid||grid.querySelector('.mi'))return;
   grid.insertAdjacentHTML('beforeend',items.map(([t,d,ic,a,u])=>`<a class="mi" href="${u}"><span class="ic"><i data-lucide="${ic}" class="${a}"></i></span><span><b>${t}</b><small>${d}</small></span></a>`).join(''));
   const mega=document.getElementById('mega');
-  if(mega&&!mega.querySelector('.mega-feat')){mega.insertAdjacentHTML('beforeend','<div class="mega-feat"><img src="assets/media/roro-vessel.jpg" alt="DKR Express cargo vessel"/><span class="k">On Time, Every Time</span><h4>Ship between Nigeria, USA, UK &amp; Canada.</h4><p>3–7 day express air cargo, RORO &amp; containers with zero hidden fees.</p><a href="rate-quote.html" class="btn btn-g">Get a rate <i data-lucide="arrow-right"></i></a></div>');}
+  if(mega&&!mega.querySelector('.mega-feat')){mega.insertAdjacentHTML('beforeend','<div class="mega-feat"><img src="assets/media/roro-vessel.jpg" alt="DKR Express cargo vessel" loading="lazy" decoding="async"/><span class="k">On Time, Every Time</span><h4>Ship between Nigeria, USA, UK &amp; Canada.</h4><p>3–7 day express air cargo, RORO &amp; containers with zero hidden fees.</p><a href="rate-quote.html" class="btn btn-g">Get a rate <i data-lucide="arrow-right"></i></a></div>');}
   const drawer=document.getElementById('drawerSvcs');if(drawer&&!drawer.querySelector('a'))drawer.innerHTML=items.map(([t,,,,u])=>`<a href="${u}">${t}</a>`).join('')+'<a href="services.html">All services</a><a href="blog.html">Shipping Blog</a>';
   if(window.lucide)lucide.createIcons()}
 paintMenu(MEGA);

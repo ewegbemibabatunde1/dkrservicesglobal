@@ -55,7 +55,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const N=list.length;if(!N)return;const STEP=360/N;
   const esc=t=>String(t||'').replace(/[\u0300-\u036f]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const cw=()=>innerWidth<700?200:260,RADIUS=()=>Math.round((cw()/2)/Math.tan(Math.PI/Math.max(N,2)))+40;
-  ring.innerHTML=list.map(c=>{const img=`<img src="${esc(c.src)}" alt="Partner logo" draggable="false" onerror="this.outerHTML='<span class=&quot;fallback&quot;>Partner</span>'">`;const media=c.href?`<a href="${esc(c.href)}" target="_blank" rel="noopener">${img}</a>`:img;return `<div class="rcard"><div class="lg">${media}</div><div class="nm">${esc(c.name)}</div></div>`}).join('');
+  ring.innerHTML=list.map(c=>{const img=`<img src="${esc(c.src)}" alt="Partner logo" loading="lazy" decoding="async" draggable="false" onerror="this.outerHTML='<span class=&quot;fallback&quot;>Partner</span>'">`;const media=c.href?`<a href="${esc(c.href)}" target="_blank" rel="noopener">${img}</a>`:img;return `<div class="rcard"><div class="lg">${media}</div><div class="nm">${esc(c.name)}</div></div>`}).join('');
   const cards=[...ring.children];let ang=0,tgt=0,auto=true,last=-1;
   const place=()=>{const R=RADIUS();cards.forEach((c,i)=>c.style.transform=`rotateY(${i*STEP}deg) translateZ(${R}px)`);ring.style.transform=`translateZ(${-R}px)`};place();addEventListener('resize',place);
   const nmEl=document.getElementById('ringName'),tyEl=document.getElementById('ringType');
@@ -186,7 +186,13 @@ const bg=document.getElementById('burger'),dr=document.getElementById('drawer');
 bg.addEventListener('click',()=>{const o=bg.getAttribute('aria-expanded')!=='true';bg.setAttribute('aria-expanded',o);dr.classList.toggle('open',o)});
 dr.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{bg.setAttribute('aria-expanded','false');dr.classList.remove('open')}));
 
-/* Office clocks */
+  /* Lazy-load operations video only when scrolled near viewport */
+  (function(){const v=document.querySelector('video[data-lazy-video]');if(!v)return;
+    const activate=()=>{if(v.dataset.loaded)return;v.dataset.loaded='1';const s=v.querySelector('source[data-src]');if(s){s.src=s.dataset.src;v.load();v.play().catch(()=>{})}};
+    if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();activate()}},{rootMargin:'450px 0px'});io.observe(v)}else{activate()}
+  })();
+
+  /* Office clocks */
 function clocks(){document.querySelectorAll('.office').forEach(el=>{const tz=el.dataset.tz,d=new Date();
   el.querySelector('.o-time b').textContent=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:tz}).format(d);
   const p=new Intl.DateTimeFormat('en-US',{weekday:'short',hour:'numeric',hour12:false,timeZone:tz}).formatToParts(d);
