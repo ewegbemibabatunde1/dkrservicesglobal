@@ -41,7 +41,7 @@
         </nav>
         <div class="hdr-right">
           <a class="phone" href="tel:+2349044177170"><span class="dot"><i data-lucide="phone" class="a-tilt"></i></span><span class="t"><small>Call us · 24/7</small>+234 904 417 7170</span></a>
-          <a class="ibtn" href="/login" aria-label="Customer Login / Register" title="Customer Login / Register"><i data-lucide="circle-user-round"></i></a>
+          <a class="ibtn" href="https://app.dkrservicesglobal.com/login.php" aria-label="Customer Login / Register" title="Customer Login / Register"><i data-lucide="circle-user-round"></i></a>
           <a href="/rate-quote" class="btn btn-g hdr-cta">Get a quote <i data-lucide="arrow-right"></i></a>
           <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false"><i data-lucide="menu"></i></button>
         </div>
@@ -72,8 +72,8 @@
     <a href="/book-now">Book Now</a>
     <a href="/contact">Contact Us</a>
     <small>Portal &amp; Account</small>
-    <a href="/login">Sign up / Login</a>
-    <a href="/tracking">Track Shipment</a>
+    <a href="https://app.dkrservicesglobal.com/login.php">Sign up / Login</a>
+    <a href="https://app.dkrservicesglobal.com/tracking.php">Track Shipment</a>
     <a href="/blog">Blog</a>
     <a href="/rate-quote">Get a quote</a>
   </nav>
@@ -157,7 +157,7 @@
             <h3 style="margin-top:12px;font-size:1.5rem">Tracking Reference: <b id="bkWaybill" style="color:var(--green)">DKR-BK-00000</b></h3>
             <p id="bkEmailStatus" style="margin:10px 0 18px;color:var(--muted)"></p>
             <div style="display:flex;flex-wrap:wrap;gap:10px">
-              <a id="bkTrackLink" href="/tracking" class="btn btn-g">Track This Shipment <i data-lucide="radar"></i></a>
+              <a id="bkTrackLink" href="https://app.dkrservicesglobal.com/tracking.php" class="btn btn-g">Track This Shipment <i data-lucide="radar"></i></a>
               <a id="bkMailFallback" href="mailto:customers.dkrexpressltd@gmail.com" class="btn btn-out">Open Email App (Send Copy)</a>
               <a id="bkWaFallback" href="https://wa.me/2348029925645" target="_blank" rel="noopener" class="btn btn-out">Confirm on WhatsApp</a>
             </div>
@@ -165,8 +165,8 @@
         </div>
 
         <div class="reach" data-reveal="true">
-          <a href="/login"><span class="ic"><i data-lucide="circle-user-round" class="a-pop"></i></span><div><small>Client Portal · app.dkrservicesglobal.com</small><b>Customer Login / Register</b></div><i data-lucide="arrow-up-right" class="go"></i></a>
-          <a href="/tracking"><span class="ic"><i data-lucide="radar" class="a-spin"></i></span><div><small>Real-Time Lookup · app.dkrservices.com/tracking.php</small><b>Track Your Shipment</b></div><i data-lucide="arrow-up-right" class="go"></i></a>
+          <a href="https://app.dkrservicesglobal.com/login.php"><span class="ic"><i data-lucide="circle-user-round" class="a-pop"></i></span><div><small>Client Portal · app.dkrservicesglobal.com</small><b>Customer Login / Register</b></div><i data-lucide="arrow-up-right" class="go"></i></a>
+          <a href="https://app.dkrservicesglobal.com/tracking.php"><span class="ic"><i data-lucide="radar" class="a-spin"></i></span><div><small>Real-Time Lookup · app.dkrservicesglobal.com</small><b>Track Your Shipment</b></div><i data-lucide="arrow-up-right" class="go"></i></a>
           <a href="mailto:customers.dkrexpressltd@gmail.com"><span class="ic"><i data-lucide="mail" class="a-pop"></i></span><div><small>Direct Booking Email</small><b>customers.dkrexpressltd@gmail.com</b></div><i data-lucide="arrow-up-right" class="go"></i></a>
           <a href="https://wa.me/2348029925645"><span class="ic wa-ic"><i data-lucide="message-circle" class="a-pop"></i></span><div><small>WhatsApp Booking Desk</small><b>+234 802 992 5645</b></div><i data-lucide="arrow-up-right" class="go"></i></a>
           <div class="r"><span class="ic"><i data-lucide="clock" class="a-pulse"></i></span><div><small>Air Cargo Cut-off</small><b>Every Thursday 12:00 Noon</b></div><span></span></div>
@@ -202,7 +202,7 @@
           <h4>Resources</h4>
           <ul>
             <li><a href="/blog">Blog</a></li>
-            <li><a href="/login">Sign up/Login</a></li>
+            <li><a href="https://app.dkrservicesglobal.com/login.php">Sign up/Login</a></li>
             <li><a href="/privacy-policy">Privacy Policy</a></li>
             <li><a href="/privacy-policy#terms">Terms &amp; Privacy</a></li>
             <li><a href="/payment-options">Payment Options</a></li>
@@ -330,7 +330,7 @@
         document.getElementById("bkEmailStatus").textContent = sentOnline
           ? `Your booking (${waybill}) has been emailed to customers.dkrexpressltd@gmail.com and logged into live tracking.`
           : `Your booking (${waybill}) is saved in live tracking. Click below to send the pre-filled email or confirm directly on WhatsApp.`;
-        document.getElementById("bkTrackLink").href = "/tracking?order_track=" + encodeURIComponent(waybill);
+        document.getElementById("bkTrackLink").href = "https://app.dkrservicesglobal.com/tracking.php?order_track=" + encodeURIComponent(waybill);
         document.getElementById("bkMailFallback").href = "mailto:customers.dkrexpressltd@gmail.com?subject=" + encodeURIComponent(`DKR Shipment Booking (${waybill})`) + "&body=" + encodeURIComponent(summary);
         document.getElementById("bkWaFallback").href = "https://wa.me/2348029925645?text=" + encodeURIComponent(summary);
 

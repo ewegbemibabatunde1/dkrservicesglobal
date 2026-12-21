@@ -238,13 +238,13 @@
         document.getElementById("f5a").focus();
         return;
       }
-      location.href = "/tracking?order_track=" + encodeURIComponent(term);
+      location.href = "https://app.dkrservicesglobal.com/track.php?order_track=" + encodeURIComponent(term);
     });
     const f5m = document.getElementById("f5mode");
     if (f5m) {
       f5m.addEventListener("change", () => {
         applyTrackMode();
-        note(track, "Track any DKR waybill, locker package, or VIN on our Tracking Portal.");
+        note(track, "Tracks live on app.dkrservicesglobal.com (Customer Portal Tracking).");
       });
     }
   }

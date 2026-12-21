@@ -15,3 +15,7 @@ desktop.ini
 # Build / Package artifacts
 *.zip
 node_modules/
+
+# Separate cPanel PHP+MySQL portal & raw CodeCanyon bundle (do not push to Vercel static repo)
+app-dkr/
+codecanyon-VjlNsALk-courier-deprixa-pro-integrated-web-system-v32/
