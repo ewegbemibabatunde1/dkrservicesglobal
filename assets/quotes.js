@@ -42,7 +42,7 @@
           <div class="qmeta">${rows.map(([k, v]) => `<span><b>${esc(k)}:</b> ${esc(v)}</span>`).join("")}</div>
           <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px">
             <a class="btn btn-g" href="${esc(waUrl)}" target="_blank" rel="noopener">Open WhatsApp Custom Quote →</a>
-            <a class="btn btn-out" href="book-now.html">Book Online</a>
+            <a class="btn btn-out" href="/book-now">Book Online</a>
           </div>
         </article>`;
     }
@@ -238,7 +238,7 @@
         document.getElementById("f5a").focus();
         return;
       }
-      location.href = "tracking.html?order_track=" + encodeURIComponent(term);
+      location.href = "/tracking?order_track=" + encodeURIComponent(term);
     });
     const f5m = document.getElementById("f5mode");
     if (f5m) {

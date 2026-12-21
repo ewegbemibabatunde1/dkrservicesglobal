@@ -79,14 +79,14 @@
 </head>
 <body class="portal-body">
   <div class="back-to-home">
-    <a href="index.html" class="back-btn" aria-label="Return to homepage" title="Return to DKR Home"><i data-lucide="arrow-left"></i></a>
+    <a href="/" class="back-btn" aria-label="Return to homepage" title="Return to DKR Home"><i data-lucide="arrow-left"></i></a>
   </div>
 
   <!-- AUTH VIEW -->
   <section class="cover-user" id="authShell">
     <div class="auth-col">
       <div class="auth-card">
-        <a href="index.html" class="auth-logo"><img src="assets/media/dkr-logo.png" alt="DKR Express Global Ltd" fetchpriority="high" decoding="async" /></a>
+        <a href="/" class="auth-logo"><img src="assets/media/dkr-logo.png" alt="DKR Express Global Ltd" fetchpriority="high" decoding="async" /></a>
         <span class="portal-pill"><i data-lucide="shield-check" style="width:13px;height:13px"></i> app.dkrservicesglobal.com</span>
 
         <!-- SIGN IN VIEW -->
@@ -142,7 +142,7 @@
 
         <hr class="p-hr" />
         <p style="font-size:.82rem;font-weight:700;color:var(--blue-dk);margin:0 0 10px">Track your shipment</p>
-        <a href="tracking.html" class="btn-light"><i data-lucide="package-search" style="width:17px;height:17px;color:var(--green)"></i> Tracking (app.dkrservices.com/tracking.php)</a>
+        <a href="/tracking" class="btn-light"><i data-lucide="package-search" style="width:17px;height:17px;color:var(--green)"></i> Tracking (app.dkrservices.com/tracking.php)</a>
       </div>
     </div>
 
@@ -160,15 +160,15 @@
   <section class="dash" id="dashShell" hidden>
     <div class="dash-top">
       <div style="display:flex;align-items:center;gap:16px">
-        <a href="index.html"><img src="assets/media/dkr-logo.png" alt="DKR Express Global Ltd" style="height:50px;width:auto" fetchpriority="high" decoding="async" /></a>
+        <a href="/"><img src="assets/media/dkr-logo.png" alt="DKR Express Global Ltd" style="height:50px;width:auto" fetchpriority="high" decoding="async" /></a>
         <div>
           <span class="tag" id="dashSuite">LOCKER ID: DKR-0000</span>
           <h2 style="margin:6px 0 0;font-size:1.5rem">Welcome back, <b id="dashName">Shipper</b></h2>
         </div>
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <a href="tracking.html" class="btn btn-out">Track Shipment</a>
-        <a href="book-now.html" class="btn btn-out">Book Pickup</a>
+        <a href="/tracking" class="btn btn-out">Track Shipment</a>
+        <a href="/book-now" class="btn btn-out">Book Pickup</a>
         <button type="button" class="btn btn-g" id="btnLogout">Sign Out <i data-lucide="log-out"></i></button>
       </div>
     </div>
@@ -245,7 +245,7 @@
             </div>
             <div style="text-align:right">
               <span class="badge">${s.status}</span>
-              <div><a href="tracking.html?order_track=${encodeURIComponent(s.id)}" style="font-size:.8rem;font-weight:700;color:var(--teal-dk)">View Track →</a></div>
+              <div><a href="/tracking?order_track=${encodeURIComponent(s.id)}" style="font-size:.8rem;font-weight:700;color:var(--teal-dk)">View Track →</a></div>
             </div>
           </div>`).join("");
         if (window.lucide) lucide.createIcons();

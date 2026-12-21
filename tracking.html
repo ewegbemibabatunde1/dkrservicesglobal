@@ -66,11 +66,11 @@
 <body class="trk-body">
   <header class="trk-nav">
     <div class="in">
-      <a href="index.html"><img src="assets/media/dkr-logo.png" alt="DKR Express Global Ltd" fetchpriority="high" decoding="async" /></a>
+      <a href="/"><img src="assets/media/dkr-logo.png" alt="DKR Express Global Ltd" fetchpriority="high" decoding="async" /></a>
       <div class="trk-actions">
-        <a href="index.html" class="btn btn-out" style="padding:10px 16px"><i data-lucide="home" style="width:16px;height:16px"></i> Home</a>
-        <a href="book-now.html" class="btn btn-out" style="padding:10px 16px">Book Now</a>
-        <a href="login.html" class="btn btn-g" style="padding:10px 16px">Customer Portal</a>
+        <a href="/" class="btn btn-out" style="padding:10px 16px"><i data-lucide="home" style="width:16px;height:16px"></i> Home</a>
+        <a href="/book-now" class="btn btn-out" style="padding:10px 16px">Book Now</a>
+        <a href="/login" class="btn btn-g" style="padding:10px 16px">Customer Portal</a>
       </div>
     </div>
   </header>
@@ -138,7 +138,7 @@
               <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
                 <button type="button" class="btn btn-g" id="trkRetry">Try Again</button>
                 <a href="https://wa.me/2348029925645?text=${encodeURIComponent("Hello DKR Dispatch, please help check tracking number: " + q)}" target="_blank" rel="noopener" class="btn btn-out">Check on WhatsApp</a>
-                <a href="index.html" class="btn btn-out">Return To Start</a>
+                <a href="/" class="btn btn-out">Return To Start</a>
               </div>
             </div>`;
           document.getElementById("trkRetry").onclick = () => { ta.focus(); ta.select(); };
@@ -172,7 +172,7 @@
             </ul>
             <div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap">
               <a href="https://wa.me/2348029925645?text=${encodeURIComponent("Hello DKR Support, inquiry regarding Waybill " + rec.id)}" target="_blank" rel="noopener" class="btn btn-g">Message Dispatch on WhatsApp</a>
-              <a href="book-now.html" class="btn btn-out">Book Another Shipment</a>
+              <a href="/book-now" class="btn btn-out">Book Another Shipment</a>
             </div>`;
         }
         if (window.lucide) lucide.createIcons();

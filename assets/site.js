@@ -19,12 +19,15 @@ function drawIcon(svg){if(!svg||!window.gsap||reduce)return;svg.querySelectorAll
   gsap.fromTo(p,{strokeDasharray:L,strokeDashoffset:L},{strokeDashoffset:0,duration:1.1,ease:'power2.inOut',clearProps:'strokeDasharray,strokeDashoffset'})})}
 
 /* ---------- Header: services menu + sliding pill ---------- */
-const MEGA=[['Air & Sea Express','3–7 & 12–15 day global cargo','plane','a-fly','service-roro.html'],['Container Shipping','Full 20\' and 40\' ocean containers','container','a-pop','service-container-shipping.html'],['Consolidated Cargo','Share boxes, barrels & foodstuffs','boxes','a-pop','service-consolidated-container.html'],['Inland & Haulage','Lagos 2hr, Abuja 24hr, US & UK','truck','a-drive','service-inland-shipping.html'],['Customs & Brokers','Import & export clearance','file-check-2','a-pop','service-customs-broker.html'],['USA → Nigeria Cargo','Houston TX · 3–7d & RORO freight','globe','a-pulse','shipping-from-usa-to-nigeria.html'],['Nigeria → USA Cargo','Thursday air from ₦9,000/kg','plane','a-fly','shipping-from-nigeria-to-usa.html'],['UK ↔ Nigeria Hub','London E13 · fast air & sea','ship','a-bob','shipping-from-uk-to-nigeria.html'],['Canada ↔ Nigeria','Pickering ON · ₦15,000/kg air','package','a-pop','shipping-from-nigeria-to-canada.html'],['Book or Track Cargo','Online booking & live waybill lookup','radar','a-spin','tracking.html']];
+const MEGA=[['RORO Shipping','Driven on board a car carrier','ship','a-bob','/service-roro'],['Container Shipping','Full 20\' and 40\' ocean containers','container','a-pop','/service-container-shipping'],
+  ['Consolidated Cargo','Share boxes, barrels & foodstuffs','boxes','a-pop','/service-consolidated-container'],['Inland & Haulage','Lagos 2hr, Abuja 24hr, US & UK','truck','a-drive','/service-inland-shipping'],
+  ['Container Transport','Drayage from yards & ports','route','a-pulse','/service-container-transportation'],['Customs & Brokers','Import & export clearance','file-check-2','a-pop','/service-customs-broker'],
+  ['Heavy Equipment','Loaders, dozers & machinery','tractor','a-drive','/service-heavy-equipment'],['Dismantling Services','Auto teardown & spare parts','wrench','a-tilt','/service-dismantling']];
 function paintMenu(items){const grid=document.getElementById('megaGrid');if(!grid||grid.querySelector('.mi'))return;
   grid.insertAdjacentHTML('beforeend',items.map(([t,d,ic,a,u])=>`<a class="mi" href="${u}"><span class="ic"><i data-lucide="${ic}" class="${a}"></i></span><span><b>${t}</b><small>${d}</small></span></a>`).join(''));
   const mega=document.getElementById('mega');
-  if(mega&&!mega.querySelector('.mega-feat')){mega.insertAdjacentHTML('beforeend','<div class="mega-feat"><img src="assets/media/roro-vessel.jpg" alt="DKR Express cargo vessel" loading="lazy" decoding="async"/><span class="k">On Time, Every Time</span><h4>Ship between Nigeria, USA, UK &amp; Canada.</h4><p>3–7 day express air cargo, RORO &amp; containers with zero hidden fees.</p><a href="rate-quote.html" class="btn btn-g">Get a rate <i data-lucide="arrow-right"></i></a></div>');}
-  const drawer=document.getElementById('drawerSvcs');if(drawer&&!drawer.querySelector('a'))drawer.innerHTML=items.map(([t,,,,u])=>`<a href="${u}">${t}</a>`).join('')+'<a href="services.html">All services</a><a href="blog.html">Shipping Blog</a>';
+  if(mega&&!mega.querySelector('.mega-feat')){mega.insertAdjacentHTML('beforeend','<div class="mega-feat"><img src="assets/media/roro-vessel.jpg" alt="DKR Express cargo vessel" loading="lazy" decoding="async"/><span class="k">On Time, Every Time</span><h4>Ship between Nigeria, USA, UK &amp; Canada.</h4><p>3–7 day express air cargo, RORO &amp; containers with zero hidden fees.</p><a href="/rate-quote" class="btn btn-g">Get a rate <i data-lucide="arrow-right"></i></a></div>');}
+  const drawer=document.getElementById('drawerSvcs');if(drawer&&!drawer.querySelector('a'))drawer.innerHTML=items.map(([t,,,,u])=>`<a href="${u}">${t}</a>`).join('')+'<a href="/services">All Services</a>';
   if(window.lucide)lucide.createIcons()}
 paintMenu(MEGA);
 (function(){const hdr=document.getElementById('hdr');if(!hdr||!document.getElementById('navList'))return;
@@ -48,9 +51,10 @@ paintMenu(MEGA);
   fit();addEventListener('resize',fit);addEventListener('load',fit);document.fonts&&document.fonts.ready.then(fit);
   const li=hdr.querySelector('.logo img');li&&li.addEventListener('load',fit);
   /* drawer */
-  const bg=document.getElementById('burger'),dr=document.getElementById('drawer');
+  const bg=document.getElementById('burger'),dr=document.getElementById('drawer'),dSvcBtn=document.getElementById('drawerSvcBtn'),dSvcs=document.getElementById('drawerSvcs');
   bg.addEventListener('click',()=>{const o=bg.getAttribute('aria-expanded')!=='true';bg.setAttribute('aria-expanded',o);dr.classList.toggle('open',o)});
   dr.addEventListener('click',e=>{if(e.target.closest('a')){bg.setAttribute('aria-expanded','false');dr.classList.remove('open')}});
+  if(dSvcBtn&&dSvcs){dSvcBtn.addEventListener('click',()=>{const o=dSvcBtn.getAttribute('aria-expanded')!=='true';dSvcBtn.setAttribute('aria-expanded',o);dSvcs.hidden=!o})}
 })();
 if(window.lucide)lucide.createIcons();
 
@@ -282,4 +286,4 @@ new MutationObserver(records=>{
   armReveals(added.filter(el=>!revealed.has(el)&&revealed.add(el)));
 }).observe(document.documentElement,{childList:true,subtree:true});
 
-document.querySelectorAll('button[aria-haspopup="dialog"]').forEach(b=>{b.addEventListener('click',()=>{location.href=b.textContent.toLowerCase().includes('talk')?'contact-us.html':'rate-quote.html';});});
+document.querySelectorAll('button[aria-haspopup="dialog"]').forEach(b=>{b.addEventListener('click',()=>{location.href=b.textContent.toLowerCase().includes('talk')?'/contact':'/rate-quote';});});

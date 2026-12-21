@@ -1,7 +1,7 @@
 /* ------------------------------------------------------------------
    DATA — replace with your API / own photography
 ------------------------------------------------------------------ */
-const MEGA_URL=['service-roro.html','service-container-shipping.html','service-consolidated-container.html','service-inland-shipping.html','service-container-transportation.html','service-customs-broker.html','service-heavy-equipment.html','service-dismantling.html'];
+const MEGA_URL=['/service-roro','/service-container-shipping','/service-consolidated-container','/service-inland-shipping','/service-container-transportation','/service-customs-broker','/service-heavy-equipment','/service-dismantling'];
 const IMG=f=>`assets/media/${f}`;
 const SERVICES=[
   {t:'RORO',code:'SVC-01 · RORO',icon:'ship',a:'a-bob',img:'svc-roro.jpg',d:'Roll-on/roll-off shipping: your vehicle is driven onto a specialised car carrier and secured for the ocean crossing.'},
@@ -90,7 +90,7 @@ const MEGA=[['RORO','Driven on board a car carrier','ship','a-bob'],['Container 
   ['Container transport','Yards, warehouses and terminals','route','a-pulse'],['Customs broker','Title checks and export filing','file-check-2','a-pop'],
   ['Heavy equipment','Loaders, dozers, generators','tractor','a-drive'],['Dismantling','Parts packed and shipped','wrench','a-tilt']];
 if(!document.querySelector('#megaGrid .mi'))document.getElementById('megaGrid').insertAdjacentHTML('beforeend',MEGA.map(([t,d,ic,a],i)=>`<a class="mi" href="${MEGA_URL[i]}"><span class="ic"><i data-lucide="${ic}" class="${a}"></i></span><span><b>${t}</b><small>${d}</small></span></a>`).join(''));
-if(!document.querySelector('#drawerSvcs a'))document.getElementById('drawerSvcs').innerHTML=MEGA.map(([t],i)=>`<a href="${MEGA_URL[i]}">${t}</a>`).join('')+'<a href="services.html">All services</a>';
+if(!document.querySelector('#drawerSvcs a'))document.getElementById('drawerSvcs').innerHTML=MEGA.map(([t],i)=>`<a href="${MEGA_URL[i]}">${t}</a>`).join('')+'<a href="/services">All Services</a>';
 (function(){const hdr=document.getElementById('hdr'),ul=document.getElementById('navList'),pill=document.getElementById('navPill'),btn=document.getElementById('megaBtn');
   const items=[...ul.querySelectorAll('a,button')],cur=ul.querySelector('[aria-current="page"]');let hot=null;
   const moveTo=el=>{items.forEach(i=>i.classList.toggle('hot',i===el));if(!el){pill.style.opacity=0;return}
@@ -182,9 +182,10 @@ const combos={};
 window.GL_COMBOS=combos;
 
 /* Header + drawer */
-const bg=document.getElementById('burger'),dr=document.getElementById('drawer');
+const bg=document.getElementById('burger'),dr=document.getElementById('drawer'),dSvcBtn=document.getElementById('drawerSvcBtn'),dSvcs=document.getElementById('drawerSvcs');
 bg.addEventListener('click',()=>{const o=bg.getAttribute('aria-expanded')!=='true';bg.setAttribute('aria-expanded',o);dr.classList.toggle('open',o)});
 dr.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{bg.setAttribute('aria-expanded','false');dr.classList.remove('open')}));
+if(dSvcBtn&&dSvcs){dSvcBtn.addEventListener('click',()=>{const o=dSvcBtn.getAttribute('aria-expanded')!=='true';dSvcBtn.setAttribute('aria-expanded',o);dSvcs.hidden=!o})}
 
   /* Lazy-load operations video only when scrolled near viewport */
   (function(){const v=document.querySelector('video[data-lazy-video]');if(!v)return;

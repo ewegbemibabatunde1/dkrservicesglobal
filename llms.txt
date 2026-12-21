@@ -11,14 +11,15 @@
 - **Global Reach**: Core authority hubs in Nigeria, USA, UK, and Canada with air, RORO, and ocean container shipping to Europe, West Africa, Middle East, and worldwide destinations.
 
 ## Stand-Alone Country Corridor Pages
-- USA to Nigeria: https://dkrservicesglobal.com/shipping-from-usa-to-nigeria.html
-- Nigeria to USA: https://dkrservicesglobal.com/shipping-from-nigeria-to-usa.html
-- UK to Nigeria: https://dkrservicesglobal.com/shipping-from-uk-to-nigeria.html
-- Nigeria to UK: https://dkrservicesglobal.com/shipping-from-nigeria-to-uk.html
-- Canada to Nigeria: https://dkrservicesglobal.com/shipping-from-canada-to-nigeria.html
-- Nigeria to Canada: https://dkrservicesglobal.com/shipping-from-nigeria-to-canada.html
+- USA to Nigeria: https://dkrservicesglobal.com/shipping-from-usa-to-nigeria
+- Nigeria to USA: https://dkrservicesglobal.com/shipping-from-nigeria-to-usa
+- UK to Nigeria: https://dkrservicesglobal.com/shipping-from-uk-to-nigeria
+- Nigeria to UK: https://dkrservicesglobal.com/shipping-from-nigeria-to-uk
+- Canada to Nigeria: https://dkrservicesglobal.com/shipping-from-canada-to-nigeria
+- Nigeria to Canada: https://dkrservicesglobal.com/shipping-from-nigeria-to-canada
 
 ## Portal, Booking & Tracking
-- Book Now: https://dkrservicesglobal.com/book-now.html
+- Book Now: https://dkrservicesglobal.com/book-now
+- Contact: https://dkrservicesglobal.com/contact
 - Customer Login / Portal: https://app.dkrservicesglobal.com
 - Track & Trace Shipment: https://app.dkrservices.com/tracking.php

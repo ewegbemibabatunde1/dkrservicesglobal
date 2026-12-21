@@ -12,10 +12,19 @@ RewriteCond %{HTTPS} !=on
 RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1)(:\d+)?$ [NC]
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
-# Map /tracking.php requests cleanly to static tracking.html
+# Legacy /contact-us and .html redirects -> clean extensionless URLs
+RewriteRule ^contact-us(?:\.html)?$ /contact [R=301,L,NC]
+RewriteCond %{THE_REQUEST} \s/+(.+?)\.html[\s?] [NC]
+RewriteRule ^ /%1 [R=301,L,NE]
+
+# Remove trailing slash on non-directories
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.+)/$ /$1 [R=301,L]
+
+# Map /tracking.php -> tracking.html
 RewriteRule ^tracking\.php$ tracking.html [NC,L]
 
-# Optional clean extensionless URLs (e.g. /book-now -> book-now.html)
+# Serve extensionless clean URLs (/contact -> contact.html)
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME}\.html -f
